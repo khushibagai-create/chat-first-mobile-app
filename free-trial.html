@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Habuild - Free Trial Day 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* === PHONE FRAME === */
+.phone-outer { position: relative; width: 390px; max-width: 100vw; }
+@media (min-width: 430px) {
+  .phone-outer {
+    background: #2d2d3f; border-radius: 50px; padding: 12px;
+    box-shadow: 0 0 0 2px #3a3a50, 0 30px 80px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
+}
+
+.phone {
+  width: 100%; height: 100vh; max-height: 844px;
+  background: #efeae2; display: flex; flex-direction: column;
+  overflow: hidden; position: relative;
+}
+@media (min-width: 430px) { .phone { border-radius: 40px; height: 844px; } }
+
+/* === DYNAMIC ISLAND === */
+.notch-area {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 54px; z-index: 100; pointer-events: none; background: #008069;
+}
+.notch {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 126px; height: 34px; background: #000; border-radius: 0 0 20px 20px; display: none;
+}
+@media (min-width: 430px) { .notch { display: block; } }
+.notch-camera {
+  position: absolute; right: 20px; top: 10px;
+  width: 12px; height: 12px; background: #1a1a3e; border-radius: 50%;
+  border: 2px solid #2a2a4e;
+}
+
+/* === HEADER === */
+.header {
+  background: #008069; color: #fff;
+  padding: 54px 16px 12px; display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0; position: relative; z-index: 50;
+}
+.hdr-avatar {
+  width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+  flex-shrink: 0; background: rgba(255,255,255,0.15);
+}
+.hdr-avatar img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.hdr-info { flex: 1; }
+.hdr-title {
+  font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px;
+}
+.hdr-title svg { flex-shrink: 0; }
+.hdr-subtitle { font-size: 12px; opacity: 0.85; margin-top: 1px; }
+.typing-dots { display: inline-flex; gap: 3px; align-items: center; }
+.typing-dots span {
+  width: 5px; height: 5px; background: rgba(255,255,255,0.8); border-radius: 50%;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.hdr-subtitle-text { display: none; }
+.hdr-subtitle-typing { display: none; }
+
+/* === DAY PROGRESS BAR === */
+.day-bar {
+  background: #fff; padding: 10px 16px 8px;
+  flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  position: relative; z-index: 40;
+}
+.day-bar-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 6px;
+}
+.day-bar-label { font-size: 14px; font-weight: 600; color: #111b21; }
+.day-bar-badge {
+  font-size: 11px; font-weight: 600; color: #008069;
+  background: #e7f7f3; padding: 3px 10px; border-radius: 20px;
+}
+.day-bar-track {
+  height: 6px; background: #e9edef; border-radius: 3px; overflow: hidden;
+}
+.day-bar-fill {
+  height: 100%; width: 21.4%;
+  background: linear-gradient(90deg, #00a884, #25d366);
+  border-radius: 3px; transition: width 0.8s ease;
+}
+
+/* === CHAT AREA === */
+.chat-area {
+  flex: 1; overflow-y: auto; padding: 8px 12px 8px;
+  display: flex; flex-direction: column; gap: 2px;
+  scroll-behavior: smooth;
+  background: #efeae2;
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='p' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M20 5c1 0 2 1 2 2s-1 2-2 2-2-1-2-2 1-2 2-2zm-10 10c1 0 2 1 2 2s-1 2-2 2-2-1-2-2 1-2 2-2zm20 0c1 0 2 1 2 2s-1 2-2 2-2-1-2-2 1-2 2-2zm-10 10c1 0 2 1 2 2s-1 2-2 2-2-1-2-2 1-2 2-2z' fill='%23d6d0c5' fill-opacity='0.25'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23p)'/%3E%3C/svg%3E");
+}
+.chat-area::-webkit-scrollbar { width: 4px; }
+.chat-area::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+
+/* === TIME SEPARATOR === */
+.time-sep {
+  text-align: center; margin: 8px 0;
+}
+.time-sep span {
+  background: #fff; color: #667781; font-size: 12px; font-weight: 500;
+  padding: 4px 12px; border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  display: inline-block;
+}
+
+/* === MESSAGE BUBBLES === */
+.msg-row { display: flex; margin: 1px 0; max-width: 88%; }
+.msg-row.in { align-self: flex-start; }
+.msg-row.out { align-self: flex-end; }
+
+.bubble {
+  padding: 7px 10px 4px; border-radius: 8px; position: relative;
+  font-size: 15px; line-height: 1.45; color: #111b21;
+  word-wrap: break-word;
+}
+.msg-row.in .bubble {
+  background: #fff; border-top-left-radius: 0;
+}
+.msg-row.in.no-tail .bubble { border-top-left-radius: 8px; }
+.msg-row.out .bubble {
+  background: #d9fdd3; border-top-right-radius: 0;
+}
+
+.bubble-time {
+  font-size: 11px; color: #667781; float: right;
+  margin: 4px 0 -2px 8px; display: flex; align-items: center; gap: 3px;
+}
+.bubble-time .ticks { display: inline-flex; }
+.msg-row.out .bubble-time .ticks svg { color: #53bdeb; }
+
+/* === CHIPS === */
+.chips-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 8px 4px; align-self: flex-end;
+  justify-content: flex-end; max-width: 100%;
+}
+.chip {
+  background: transparent; border: 1.5px solid #008069;
+  color: #008069; font-size: 14px; font-weight: 500;
+  padding: 10px 16px; border-radius: 20px; cursor: pointer;
+  transition: all 0.2s; min-height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.3;
+}
+.chip:hover { background: rgba(0,128,105,0.06); }
+.chip:active { background: #008069; color: #fff; transform: scale(0.96); }
+.chip.selected {
+  background: #008069; color: #fff; pointer-events: none;
+}
+
+/* === CARDS === */
+.card {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  margin: 4px 0;
+}
+.card-btn {
+  font-family: 'Inter', sans-serif; font-weight: 600;
+  border: none; cursor: pointer; border-radius: 8px;
+  transition: background 0.15s, transform 0.1s;
+  min-height: 48px; font-size: 15px;
+}
+.card-btn:hover { filter: brightness(1.05); }
+.card-btn:active { transform: scale(0.97); opacity: 0.85; }
+
+/* Session Card */
+.session-card { padding: 14px; }
+.session-card-top { display: flex; gap: 12px; align-items: center; }
+.session-card-avatar {
+  width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
+  flex-shrink: 0; border: 2px solid #e7f7f3;
+}
+.session-card-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.session-card-info { flex: 1; }
+.session-card-name { font-size: 16px; font-weight: 700; color: #111b21; }
+.session-card-meta { font-size: 13px; color: #667781; margin-top: 2px; }
+.session-card-live {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 600; color: #e74c3c;
+  margin-top: 4px;
+}
+.session-card-live .dot {
+  width: 6px; height: 6px; background: #e74c3c;
+  border-radius: 50%; animation: pulseDot 1.5s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.session-card-join {
+  display: block; width: 100%; padding: 12px 0; margin-top: 12px;
+  background: #008069; color: #fff; text-align: center;
+  font-size: 15px; font-weight: 700; border-radius: 10px;
+  border: none; cursor: pointer; min-height: 48px;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.15s, transform 0.1s;
+}
+.session-card-join:hover { background: #00a884; }
+.session-card-join:active { transform: scale(0.97); }
+.session-status {
+  text-align: center; font-size: 14px; font-weight: 600; color: #008069;
+  padding: 12px 0 4px; display: none;
+}
+
+/* === FEELING POPUP OVERLAY === */
+.popup-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 200;
+  display: none; align-items: flex-end; justify-content: center;
+  padding: 20px;
+}
+.popup-overlay.active { display: flex; }
+.popup-sheet {
+  background: #fff; border-radius: 24px 24px 12px 12px;
+  width: 100%; max-width: 360px; overflow: hidden;
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 80vh; overflow-y: auto;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.popup-header {
+  background: linear-gradient(135deg, #0a7e6a, #25d366);
+  padding: 28px 20px 22px; text-align: center; color: #fff;
+}
+.popup-badge-icon {
+  width: 64px; height: 64px; margin: 0 auto 10px;
+  background: rgba(255,255,255,0.2); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  border: 3px solid rgba(255,255,255,0.3);
+}
+.popup-badge-text {
+  font-size: 24px; font-weight: 800; margin-bottom: 4px;
+}
+.popup-question {
+  font-size: 15px; opacity: 0.9;
+}
+.popup-options { padding: 16px 16px 8px; }
+.popup-option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 12px; margin-bottom: 10px;
+  cursor: pointer; border: 2px solid transparent;
+  transition: all 0.2s; min-height: 56px;
+  font-family: 'Inter', sans-serif;
+}
+.popup-option:hover { transform: scale(1.01); }
+.popup-option.selected { border-color: #008069; transform: scale(1.02); }
+.popup-option-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.popup-option-text { font-size: 16px; font-weight: 600; color: #111b21; }
+.popup-opt-green { background: #e7f7f3; }
+.popup-opt-green.selected { background: #d0f0e6; border-color: #25d366; }
+.popup-opt-yellow { background: #fef9ee; }
+.popup-opt-yellow.selected { background: #fef3cd; border-color: #f59e0b; }
+.popup-opt-orange { background: #fff4ed; }
+.popup-opt-orange.selected { background: #fee4d4; border-color: #f97316; }
+.popup-continue {
+  display: block; width: calc(100% - 32px); margin: 6px 16px 16px;
+  padding: 14px 0; background: #d1d7db; color: #fff;
+  font-size: 16px; font-weight: 700; border: none; border-radius: 12px;
+  cursor: not-allowed; text-align: center;
+  font-family: 'Inter', sans-serif; transition: all 0.2s;
+  min-height: 48px;
+}
+.popup-continue.enabled {
+  background: #008069; cursor: pointer;
+}
+.popup-continue.enabled:hover { background: #00a884; }
+.popup-continue.enabled:active { transform: scale(0.97); }
+
+/* === MILESTONE CARD === */
+.milestone-card { overflow: hidden; }
+.milestone-header {
+  background: linear-gradient(135deg, #0a7e6a, #25d366);
+  padding: 20px; text-align: center; color: #fff;
+}
+.milestone-badge {
+  font-size: 36px; font-weight: 800; margin-bottom: 2px;
+}
+.milestone-sparkle { font-size: 14px; opacity: 0.8; }
+.milestone-tracker {
+  display: flex; justify-content: space-around; padding: 16px 20px;
+  background: rgba(255,255,255,0.1); margin-top: 12px; border-radius: 10px;
+}
+.milestone-day { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.milestone-day-label { font-size: 12px; font-weight: 600; opacity: 0.8; }
+.milestone-day-circle {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.milestone-day-circle.done { background: rgba(255,255,255,0.25); }
+.milestone-day-circle.done svg { color: #fff; }
+.milestone-day-circle.pending { background: rgba(255,255,255,0.1); }
+.milestone-quote {
+  padding: 16px; display: flex; gap: 10px; align-items: flex-start;
+  border-bottom: 1px solid #f0f2f5;
+}
+.milestone-quote-avatar {
+  width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+}
+.milestone-quote-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.milestone-quote-text {
+  font-size: 14px; color: #111b21; line-height: 1.45; font-style: italic;
+}
+.milestone-actions { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.milestone-share-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px 0; background: #25d366; color: #fff;
+  font-size: 14px; font-weight: 700; border: none; border-radius: 10px;
+  cursor: pointer; min-height: 48px; font-family: 'Inter', sans-serif;
+}
+.milestone-share-btn:hover { background: #1da851; }
+.milestone-download-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px 0; background: transparent; color: #008069;
+  font-size: 14px; font-weight: 600; border: 1.5px solid rgba(0,128,105,0.3);
+  border-radius: 10px; cursor: pointer; min-height: 48px; font-family: 'Inter', sans-serif;
+}
+.milestone-download-btn:hover { background: rgba(0,128,105,0.04); }
+
+/* === WISDOM CARD === */
+.wisdom-card { overflow: hidden; }
+.wisdom-header {
+  background: linear-gradient(135deg, #1a5276, #2e86c1);
+  padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+}
+.wisdom-badge {
+  background: rgba(255,255,255,0.2); color: #fff;
+  font-size: 12px; font-weight: 700; padding: 4px 10px;
+  border-radius: 12px;
+}
+.wisdom-icon {
+  width: 36px; height: 36px; background: rgba(255,255,255,0.15);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.wisdom-body { padding: 16px; }
+.wisdom-infographic {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+}
+.wisdom-visual {
+  width: 72px; height: 72px; border-radius: 16px;
+  background: linear-gradient(135deg, #e8f4fd, #d4efdf);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px; flex-shrink: 0;
+}
+.wisdom-fact {
+  font-size: 16px; font-weight: 600; color: #111b21; line-height: 1.45;
+}
+.wisdom-source {
+  font-size: 12px; color: #667781; margin-top: 4px;
+}
+.wisdom-actions { display: flex; gap: 8px; padding: 0 16px 14px; }
+.wisdom-share-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 0; background: #25d366; color: #fff;
+  font-size: 13px; font-weight: 700; border: none; border-radius: 8px;
+  cursor: pointer; min-height: 48px; font-family: 'Inter', sans-serif;
+}
+.wisdom-share-btn:hover { background: #1da851; }
+.wisdom-more-btn {
+  flex: 1; padding: 10px 0; background: transparent; color: #008069;
+  font-size: 13px; font-weight: 600; border: 1.5px solid rgba(0,128,105,0.3);
+  border-radius: 8px; cursor: pointer; min-height: 48px; font-family: 'Inter', sans-serif;
+}
+.wisdom-more-btn:hover { background: rgba(0,128,105,0.04); }
+
+/* === RECIPE CARD (Flippable) === */
+.recipe-flip-container {
+  perspective: 1000px; margin: 4px 0;
+}
+.recipe-flip-inner {
+  position: relative; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.recipe-flip-inner.flipped { transform: rotateY(180deg); }
+.recipe-front, .recipe-back {
+  backface-visibility: hidden; border-radius: 12px; overflow: hidden;
+  background: #fff;
+}
+.recipe-back {
+  transform: rotateY(180deg); position: absolute; top: 0; left: 0; width: 100%;
+}
+.recipe-photo {
+  width: 100%; height: 160px; position: relative;
+  background: linear-gradient(135deg, #f5e6d0, #e8c47c);
+  display: flex; align-items: center; justify-content: center;
+}
+.recipe-photo-placeholder {
+  font-size: 64px; opacity: 0.6;
+}
+.recipe-tag {
+  position: absolute; top: 10px; font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 12px; color: #fff;
+}
+.recipe-tag-left { left: 10px; background: rgba(0,128,105,0.85); }
+.recipe-tag-right { right: 10px; background: rgba(0,0,0,0.45); }
+.recipe-content { padding: 14px 16px; }
+.recipe-title { font-size: 20px; font-weight: 800; color: #111b21; }
+.recipe-benefit {
+  font-size: 15px; color: #008069; font-style: italic; margin-top: 4px; line-height: 1.4;
+}
+.recipe-flip-hint {
+  display: flex; align-items: center; gap: 6px; margin-top: 12px;
+  font-size: 14px; color: #667781; cursor: pointer;
+  padding: 8px 12px; background: #f7f8fa; border-radius: 8px;
+  justify-content: center;
+}
+.recipe-flip-hint svg { flex-shrink: 0; }
+
+/* Recipe Back */
+.recipe-back-header {
+  background: linear-gradient(135deg, #0a7e6a, #25d366);
+  padding: 14px 16px; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+}
+.recipe-back-title { font-size: 16px; font-weight: 700; }
+.recipe-back-content { padding: 14px 16px; }
+.recipe-section-title {
+  font-size: 14px; font-weight: 700; color: #008069;
+  margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.recipe-ingredient {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; font-size: 15px; color: #111b21;
+}
+.recipe-ingredient-icon {
+  width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+  color: #25d366; font-size: 14px; flex-shrink: 0;
+}
+.recipe-steps { margin-top: 16px; }
+.recipe-step {
+  display: flex; gap: 10px; padding: 8px 0;
+  font-size: 15px; color: #111b21; line-height: 1.4;
+}
+.recipe-step-num {
+  width: 24px; height: 24px; background: #e7f7f3; color: #008069;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+}
+.recipe-yoga-tip {
+  margin-top: 14px; padding: 10px 14px; background: #e7f7f3;
+  border-radius: 8px; font-size: 14px; color: #065f46; line-height: 1.4;
+}
+.recipe-back-flip {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 16px; font-size: 14px; color: #667781;
+  cursor: pointer; border-top: 1px solid #f0f2f5;
+}
+
+/* === QUIZ CARD === */
+.quiz-card { padding: 16px; }
+.quiz-type {
+  font-size: 12px; font-weight: 700; color: #008069;
+  text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+}
+.quiz-question {
+  font-size: 17px; font-weight: 600; color: #111b21; line-height: 1.45;
+  margin-bottom: 14px;
+}
+.quiz-blank {
+  display: inline-block; border-bottom: 2px dashed #008069;
+  min-width: 80px; text-align: center; color: #008069;
+  font-weight: 700; margin: 0 2px;
+}
+.quiz-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.quiz-option {
+  padding: 10px 20px; border: 2px solid #e9edef;
+  border-radius: 12px; font-size: 16px; font-weight: 600;
+  color: #111b21; cursor: pointer; background: #fff;
+  transition: all 0.2s; min-height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Inter', sans-serif;
+}
+.quiz-option:hover { background: #f7f8fa; border-color: #d1d7db; }
+.quiz-option.correct {
+  background: #d9fdd3; border-color: #25d366; color: #065f46;
+  pointer-events: none;
+}
+.quiz-option.wrong {
+  background: #fee2e2; border-color: #f87171; color: #991b1b;
+  pointer-events: none;
+}
+.quiz-option.dimmed { opacity: 0.4; pointer-events: none; }
+
+/* === EVENT CARD === */
+.event-card { padding: 14px 16px; }
+.event-card-title {
+  font-size: 13px; font-weight: 700; color: #008069;
+  text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 10px;
+}
+.event-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; font-size: 15px; color: #111b21;
+}
+.event-row + .event-row { border-top: 1px solid #f0f2f5; }
+.event-status { width: 20px; display: flex; justify-content: center; flex-shrink: 0; }
+.event-time { font-weight: 600; flex-shrink: 0; width: 56px; font-size: 13px; color: #667781; }
+.event-name { flex: 1; line-height: 1.35; }
+
+/* === COMMUNITY PROGRAM CARD (Sugar Detox) === */
+.program-card {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border-radius: 12px; padding: 20px; color: #fff;
+  position: relative; overflow: hidden;
+}
+.program-card::before {
+  content: ''; position: absolute; top: -30px; right: -30px;
+  width: 100px; height: 100px; background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+}
+.program-card::after {
+  content: ''; position: absolute; bottom: -20px; left: -20px;
+  width: 60px; height: 60px; background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.program-title { font-size: 18px; font-weight: 800; position: relative; z-index: 1; }
+.program-subtitle {
+  font-size: 14px; opacity: 0.85; margin-top: 2px; position: relative; z-index: 1;
+}
+.program-desc {
+  font-size: 14px; opacity: 0.9; margin-top: 10px; line-height: 1.45;
+  position: relative; z-index: 1;
+}
+.program-members {
+  font-size: 12px; opacity: 0.75; margin-top: 6px; position: relative; z-index: 1;
+}
+.program-actions {
+  display: flex; gap: 8px; margin-top: 14px; position: relative; z-index: 1;
+}
+.program-join {
+  flex: 1; padding: 12px 0; background: rgba(255,255,255,0.25);
+  color: #fff; font-size: 15px; font-weight: 700; border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 10px; cursor: pointer; min-height: 48px;
+  font-family: 'Inter', sans-serif; text-align: center;
+}
+.program-join:hover { background: rgba(255,255,255,0.35); }
+.program-remind {
+  flex: 1; padding: 12px 0; background: transparent;
+  color: rgba(255,255,255,0.9); font-size: 14px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.25); border-radius: 10px;
+  cursor: pointer; min-height: 48px; font-family: 'Inter', sans-serif; text-align: center;
+}
+.program-remind:hover { background: rgba(255,255,255,0.1); }
+
+/* === INPUT BAR === */
+.input-bar {
+  background: #f0f2f5; padding: 8px 10px;
+  display: flex; align-items: center; gap: 8px;
+  flex-shrink: 0; border-top: 1px solid #e9edef;
+}
+.input-field {
+  flex: 1; background: #fff; border: none; border-radius: 24px;
+  padding: 10px 16px; font-size: 15px; color: #111b21;
+  outline: none; font-family: 'Inter', sans-serif;
+  min-height: 42px;
+}
+.input-field::placeholder { color: #8696a0; }
+.input-send {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #008069; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.input-send svg { color: #fff; }
+.input-send:hover { background: #00a884; }
+
+/* === CONFETTI === */
+.confetti-container {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none; z-index: 300; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; width: 8px; height: 8px;
+  animation: confettiFall 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translateY(400px) rotate(720deg) scale(0.3); opacity: 0; }
+}
+
+/* === HIDDEN STATE === */
+.hidden { display: none !important; }
+
+/* === ANIMATION HELPERS === */
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-outer">
+  <div class="phone">
+    <!-- Dynamic Island -->
+    <div class="notch-area">
+      <div class="notch"><div class="notch-camera"></div></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="hdr-avatar">
+        <img src="sb-photo.jpg" alt="SB">
+      </div>
+      <div class="hdr-info">
+        <div class="hdr-title">
+          <svg width="20" height="20" viewBox="-2 -2 64 65" fill="white"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.49 1.55c.5-.17 1.3-.34 1.8-.39.8-.08 1.85-.03 2.64.13 3.3.67 5.95 3.27 6.69 6.56.28 1.22.28 2.57 0 3.82-.28 1.27-.91 2.55-1.75 3.57-1.52 1.85-3.65 2.95-6.08 3.14-1.12.09-2.5-.1-3.58-.5-.81-.3-1.77-.85-2.46-1.4-.37-.3-1.06-1-1.33-1.35-1.05-1.36-1.66-2.87-1.83-4.55-.06-.57-.03-1.64.07-2.2.3-1.81 1.07-3.33 2.33-4.63 1.01-1.04 2.13-1.74 3.5-2.2zm25.85 11.56c.22-.05.52-.1.67-.12.97-.11 2.01 0 2.94.31 2.27.76 4 2.71 4.48 5.06.34 1.71-.01 3.57-.94 4.99-.73 1.12-1.77 2.01-2.93 2.52-3.34 1.47-7.18.08-8.8-3.25-.79-1.6-.92-3.41-.36-5.11.73-2.24 2.63-3.95 4.95-4.47zM.09 21.28c.18-.51.65-.94 1.19-1.08.16-.04 2.32-.05 16.39-.04l16.22.01.29.08c.59.16 1.12.47 1.56.9.45.45.77 1 .94 1.65.07.25.08.39.08.81 0 .6-.07.95-.3 1.43l-1.42 2.22-1.27 1.9 9.64.02c8.89.02 9.66.02 9.87.08 1.19.3 2.11 1.14 2.49 2.3.23.69.25 1.34.06 2.02-.12.42-.27.7-.92 1.68l-.63.96h4.28c.1 0 .2.01.29.03h.03l.1.02v.004c.75.19 1.3.87 1.3 1.68 0 .96-.77 1.73-1.73 1.73h-6.17l-.15.001-6.64 9.97c-3.65 5.48-6.73 10.08-6.84 10.21-.69.83-1.68 1.27-2.76 1.22-.69-.04-1.25-.22-1.82-.6-.68-.45-1.12-1.06-1.38-1.9l-.1-.31-.01-8.66c-.01-8.55-.01-8.67.06-9.08.13-.76.44-1.51.89-2.14.26-.36.85-.95 1.21-1.21.56-.39 1.23-.69 1.99-.86l.32-.07 13.25-.02 1.17-1.77c.22-.33.43-.64.6-.9.3-.45.06-.9-.48-.9-1.64-.01-5.06-.03-9.44-.03h-10.52l-9.06 13.6C14.16 58.59 13.31 59.85 13.05 60.11c-.76.76-1.74 1.11-2.77.99-1.7-.2-2.93-1.44-3.1-3.1-.04-.47-.04-23.48 0-24.03.11-1.32.59-2.35 1.52-3.28.74-.74 1.46-1.14 2.53-1.41l.36-.09 18.02-.02 2.85-4.28c.37-.55-.03-1.29-.69-1.29H17.47c-15.82 0-16.19.01-16.45-.15l-.09-.05c-.42-.21-.81-.72-.9-1.18-.05-.26-.03-.71.06-.95z"/></svg>
+          Habuild
+        </div>
+        <div class="hdr-subtitle">
+          <span class="hdr-subtitle-text">Your yoga companion</span>
+          <span class="hdr-subtitle-typing"><span class="typing-dots"><span></span><span></span><span></span></span> typing...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day Progress Bar -->
+    <div class="day-bar">
+      <div class="day-bar-top">
+        <span class="day-bar-label">Day 3 of 14</span>
+        <span class="day-bar-badge">Free Trial</span>
+      </div>
+      <div class="day-bar-track">
+        <div class="day-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area" id="chatArea">
+      <!-- Messages will be injected here -->
+    </div>
+
+    <!-- Feeling Popup Overlay -->
+    <div class="popup-overlay" id="feelingPopup">
+      <div class="popup-sheet">
+        <div class="popup-header">
+          <div class="popup-badge-icon">🧘</div>
+          <div class="popup-badge-text">Day 3 Complete!</div>
+          <div class="popup-question">Aaj kaisa laga?</div>
+        </div>
+        <div class="popup-options">
+          <div class="popup-option popup-opt-green" data-feeling="good" onclick="selectFeeling(this)">
+            <div class="popup-option-icon" style="background:#d0f0e6;">😊</div>
+            <div class="popup-option-text">Accha laga</div>
+          </div>
+          <div class="popup-option popup-opt-yellow" data-feeling="ok" onclick="selectFeeling(this)">
+            <div class="popup-option-icon" style="background:#fef3cd;">😐</div>
+            <div class="popup-option-text">Theek-thaak</div>
+          </div>
+          <div class="popup-option popup-opt-orange" data-feeling="tough" onclick="selectFeeling(this)">
+            <div class="popup-option-icon" style="background:#fee4d4;">😮‍💨</div>
+            <div class="popup-option-text">Thoda tough tha</div>
+          </div>
+        </div>
+        <button class="popup-continue" id="popupContinue" onclick="handlePopupContinue()">Continue</button>
+      </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- Input Bar -->
+    <div class="input-bar">
+      <input class="input-field" type="text" placeholder="Type a message..." id="inputField" onkeypress="handleInputKeypress(event)">
+      <button class="input-send" onclick="handleInputSend()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let currentBlock = 0;
+let selectedFeeling = null;
+let sessionJoined = false;
+let quizAnswered = false;
+let recipeFlipped = false;
+const chatArea = document.getElementById('chatArea');
+
+// Tick SVG for outgoing
+const tickSVG = `<svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M11.07 0.66L4.88 6.85L2.93 4.9L1.51 6.32L4.88 9.68L12.49 2.08L11.07 0.66Z" fill="#53bdeb"/><path d="M14.07 0.66L7.88 6.85L7.13 6.1L5.71 7.52L7.88 9.68L15.49 2.08L14.07 0.66Z" fill="#53bdeb"/></svg>`;
+
+// ============================================================
+// HELPER FUNCTIONS
+// ============================================================
+function getTimeStr() {
+  const now = new Date();
+  let h = now.getHours(), m = now.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return `${h}:${m < 10 ? '0' + m : m} ${ampm}`;
+}
+
+function scrollToBottom() {
+  requestAnimationFrame(() => {
+    chatArea.scrollTop = chatArea.scrollHeight;
+  });
+}
+
+function showTyping() {
+  const sub = document.querySelector('.hdr-subtitle');
+  sub.querySelector('.hdr-subtitle-text').style.display = 'none';
+  sub.querySelector('.hdr-subtitle-typing').style.display = 'inline-flex';
+}
+
+function hideTyping() {
+  const sub = document.querySelector('.hdr-subtitle');
+  sub.querySelector('.hdr-subtitle-text').style.display = 'inline';
+  sub.querySelector('.hdr-subtitle-typing').style.display = 'none';
+}
+
+function addTimeSep(text) {
+  const div = document.createElement('div');
+  div.className = 'time-sep fade-in';
+  div.innerHTML = `<span>${text}</span>`;
+  chatArea.appendChild(div);
+  scrollToBottom();
+}
+
+function addIncoming(text, noTail = false) {
+  return new Promise(resolve => {
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      const row = document.createElement('div');
+      row.className = `msg-row in${noTail ? ' no-tail' : ''} fade-in`;
+      row.innerHTML = `<div class="bubble">${text}<span class="bubble-time">${getTimeStr()}</span></div>`;
+      chatArea.appendChild(row);
+      scrollToBottom();
+      resolve();
+    }, 800);
+  });
+}
+
+function addOutgoing(text) {
+  const row = document.createElement('div');
+  row.className = 'msg-row out fade-in';
+  row.innerHTML = `<div class="bubble">${text}<span class="bubble-time">${getTimeStr()} <span class="ticks">${tickSVG}</span></span></div>`;
+  chatArea.appendChild(row);
+  scrollToBottom();
+}
+
+function addCardIncoming(cardHTML, noTail = false) {
+  return new Promise(resolve => {
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      const row = document.createElement('div');
+      row.className = `msg-row in${noTail ? ' no-tail' : ''} fade-in`;
+      row.style.maxWidth = '92%';
+      row.innerHTML = `<div class="bubble" style="padding:4px 4px 4px 4px;">${cardHTML}</div>`;
+      chatArea.appendChild(row);
+      scrollToBottom();
+      resolve();
+    }, 800);
+  });
+}
+
+function addChips(chipArray, callback) {
+  const row = document.createElement('div');
+  row.className = 'chips-row fade-in';
+  chipArray.forEach(label => {
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.textContent = label;
+    chip.onclick = () => {
+      // Mark selected
+      row.querySelectorAll('.chip').forEach(c => c.classList.add('selected'));
+      chip.classList.add('selected');
+      // Disable all chips
+      row.querySelectorAll('.chip').forEach(c => { c.style.pointerEvents = 'none'; c.style.opacity = '0.5'; });
+      chip.style.opacity = '1';
+      // Show as outgoing
+      addOutgoing(label);
+      // Remove chips row after brief moment
+      setTimeout(() => { row.remove(); }, 200);
+      // Callback
+      if (callback) callback(label);
+    };
+    row.appendChild(chip);
+  });
+  chatArea.appendChild(row);
+  scrollToBottom();
+}
+
+function fireConfetti(count = 20) {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#25d366', '#008069', '#f59e0b', '#e74c3c', '#3b82f6'];
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = (Math.random() * 100) + '%';
+    piece.style.top = '-10px';
+    piece.style.background = colors[i % colors.length];
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.width = (6 + Math.random() * 6) + 'px';
+    piece.style.height = (6 + Math.random() * 6) + 'px';
+    piece.style.animationDuration = (0.8 + Math.random() * 0.6) + 's';
+    piece.style.animationDelay = (Math.random() * 0.3) + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 2000);
+}
+
+function handleInputKeypress(e) {
+  if (e.key === 'Enter') handleInputSend();
+}
+
+function handleInputSend() {
+  const input = document.getElementById('inputField');
+  const text = input.value.trim();
+  if (!text) return;
+  addOutgoing(text);
+  input.value = '';
+}
+
+// ============================================================
+// BLOCK 1: Good Morning + Session Reminder
+// ============================================================
+async function startBlock1() {
+  addTimeSep('Today, 5:50 AM');
+  await addIncoming('Subah ho gayi! Aaj aapka Day 3 hai. Taiyaar hain?');
+  await addIncoming('Saurabh sir aaj flexibility pe focus karenge. Peeth aur kandhe khulenge.', true);
+  addChips(
+    ['Haan, ready hoon!', 'Aaj thoda mushkil hai', '5 minute mein aati hoon'],
+    handleBlock1Chip
+  );
+}
+
+async function handleBlock1Chip(label) {
+  if (label === 'Haan, ready hoon!') {
+    await addIncoming('Zabardast! Session shuru hone wala hai.');
+  } else if (label === 'Aaj thoda mushkil hai') {
+    await addIncoming('Koi baat nahi. Bas mat chhodo, aaj 10 minute bhi kafi hai. No-Zero Day yaad rakhein.');
+  } else {
+    await addIncoming('Bilkul! Jab ready ho tab join kar lena. Link yahan rahega.');
+  }
+  showSessionCard();
+}
+
+function showSessionCard() {
+  const html = `
+    <div class="card session-card">
+      <div class="session-card-top">
+        <div class="session-card-avatar">
+          <img src="sb-photo.jpg" alt="Saurabh Sir">
+        </div>
+        <div class="session-card-info">
+          <div class="session-card-name">Morning Yoga with SB</div>
+          <div class="session-card-meta">6:00 AM, Live  |  30 min</div>
+          <div class="session-card-live"><span class="dot"></span> LIVE</div>
+        </div>
+      </div>
+      <button class="session-card-join" onclick="handleJoinSession(this)">Join Session</button>
+      <div class="session-status" id="sessionStatus">Session chal raha hai...</div>
+    </div>`;
+  addCardIncoming(html);
+}
+
+async function handleJoinSession(btn) {
+  // Open session link
+  window.open('https://join.habit.yoga/free/y/lilawatigaikwaddffc_89l3f', '_blank');
+  btn.textContent = 'Joined!';
+  btn.style.background = '#25d366';
+  btn.style.pointerEvents = 'none';
+  // Show live status
+  setTimeout(() => {
+    const status = btn.parentElement.querySelector('.session-status');
+    if (status) status.style.display = 'block';
+  }, 1500);
+  // Add "Session ho gaya!" chip
+  setTimeout(() => {
+    addChips(['Session ho gaya!'], handleSessionDone);
+  }, 2000);
+}
+
+async function handleSessionDone() {
+  sessionJoined = true;
+  startBlock2();
+}
+
+// ============================================================
+// BLOCK 2: Post-Session Feeling Check-in
+// ============================================================
+async function startBlock2() {
+  await addIncoming('Aapka 3rd #YogaDay! Chhoti shuruaat, badi aadat.');
+  // Show feeling popup
+  setTimeout(() => {
+    document.getElementById('feelingPopup').classList.add('active');
+  }, 500);
+}
+
+function selectFeeling(el) {
+  // Deselect all
+  document.querySelectorAll('.popup-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedFeeling = el.getAttribute('data-feeling');
+  // Enable continue
+  const btn = document.getElementById('popupContinue');
+  btn.classList.add('enabled');
+}
+
+async function handlePopupContinue() {
+  if (!selectedFeeling) return;
+  // Close popup
+  const popup = document.getElementById('feelingPopup');
+  popup.querySelector('.popup-sheet').style.animation = 'none';
+  popup.querySelector('.popup-sheet').style.transform = 'translateY(100%)';
+  popup.querySelector('.popup-sheet').style.opacity = '0';
+  popup.querySelector('.popup-sheet').style.transition = 'all 0.3s ease';
+  setTimeout(() => {
+    popup.classList.remove('active');
+    popup.querySelector('.popup-sheet').style = '';
+  }, 350);
+
+  // Branch on feeling
+  if (selectedFeeling === 'good') {
+    await feelingPathA();
+  } else if (selectedFeeling === 'ok') {
+    await feelingPathB();
+  } else {
+    await feelingPathC();
+  }
+}
+
+async function feelingPathA() {
+  await addIncoming('Yeh sunke bahut accha laga! Aap din ba din behtar ho rahe hain.');
+  await showMilestoneCard('share');
+  setTimeout(() => { addChips(['Share kar diya!', 'Aage chalein'], handlePostFeeling); scrollToBottom(); }, 500);
+}
+
+async function feelingPathB() {
+  await addIncoming('Session complete kiya, yeh badi baat hai. Har din thoda aur aasan hoga.');
+  await showMilestoneCard('download');
+  setTimeout(() => { addChips(['Sahi baat hai', 'Aage chalein'], handlePostFeeling); scrollToBottom(); }, 500);
+}
+
+async function feelingPathC() {
+  await addIncoming('Aapne phir bhi session complete kiya. Yeh himmat ki baat hai. Body ko time lagta hai, aap sahi raaste pe hain.');
+  await showMilestoneCard('none');
+  setTimeout(() => { addChips(['Dhanyavaad, accha laga sunke', 'Aage chalein'], handlePostFeeling); scrollToBottom(); }, 500);
+}
+
+function showMilestoneCard(shareLevel) {
+  // shareLevel: 'share' = prominent share + download, 'download' = download primary + subtle share, 'none' = only download subtle
+  let quote = '';
+  let actions = '';
+
+  if (shareLevel === 'share') {
+    quote = 'Teen din ka commitment dikhata hai ki aap serious hain.';
+    actions = `
+      <div class="milestone-actions">
+        <button class="milestone-share-btn" onclick="alert('WhatsApp share simulated!')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.326 0-4.48-.763-6.222-2.054l-.434-.33-3.29.868.882-3.223-.363-.578A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+          WhatsApp pe share karein
+        </button>
+        <button class="milestone-download-btn" onclick="alert('Badge download simulated!')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Badge
+        </button>
+      </div>`;
+  } else if (shareLevel === 'download') {
+    quote = 'Consistency sabse zyada matter karti hai.';
+    actions = `
+      <div class="milestone-actions">
+        <button class="milestone-download-btn" onclick="alert('Badge download simulated!')" style="border-color:#008069; color:#008069; font-weight:700;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Badge
+        </button>
+        <button class="milestone-download-btn" onclick="alert('WhatsApp share simulated!')" style="opacity:0.6;">
+          Share karein
+        </button>
+      </div>`;
+  } else {
+    quote = 'Mushkil din mein bhi aana, yahi asli practice hai.';
+    actions = `
+      <div class="milestone-actions">
+        <button class="milestone-download-btn" onclick="alert('Badge download simulated!')" style="opacity:0.7;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Badge
+        </button>
+      </div>`;
+  }
+
+  const checkSVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+  const html = `
+    <div class="card milestone-card">
+      <div class="milestone-header">
+        <div class="milestone-badge">Day 3 ✨</div>
+        <div class="milestone-sparkle">3 Yoga Days!</div>
+        <div class="milestone-tracker">
+          <div class="milestone-day">
+            <div class="milestone-day-label">M</div>
+            <div class="milestone-day-circle done">${checkSVG}</div>
+          </div>
+          <div class="milestone-day">
+            <div class="milestone-day-label">T</div>
+            <div class="milestone-day-circle done">${checkSVG}</div>
+          </div>
+          <div class="milestone-day">
+            <div class="milestone-day-label">W</div>
+            <div class="milestone-day-circle done">${checkSVG}</div>
+          </div>
+          <div class="milestone-day">
+            <div class="milestone-day-label">T</div>
+            <div class="milestone-day-circle pending"></div>
+          </div>
+          <div class="milestone-day">
+            <div class="milestone-day-label">F</div>
+            <div class="milestone-day-circle pending"></div>
+          </div>
+          <div class="milestone-day">
+            <div class="milestone-day-label">S</div>
+            <div class="milestone-day-circle pending"></div>
+          </div>
+          <div class="milestone-day">
+            <div class="milestone-day-label">S</div>
+            <div class="milestone-day-circle pending"></div>
+          </div>
+        </div>
+      </div>
+      <div class="milestone-quote">
+        <div class="milestone-quote-avatar"><img src="sb-photo.jpg" alt="SB"></div>
+        <div class="milestone-quote-text">"${quote}"</div>
+      </div>
+      ${actions}
+    </div>`;
+
+  addCardIncoming(html, true);
+}
+
+async function handlePostFeeling() {
+  startBlock3();
+}
+
+// ============================================================
+// BLOCK 3: Wisdom Card ("Kya aapko pata tha?")
+// ============================================================
+async function startBlock3() {
+  await addIncoming('Ek interesting baat batata hoon...');
+  const html = `
+    <div class="card wisdom-card">
+      <div class="wisdom-header">
+        <div class="wisdom-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <div class="wisdom-badge">Kya aapko pata tha?</div>
+      </div>
+      <div class="wisdom-body">
+        <div class="wisdom-infographic">
+          <div class="wisdom-visual">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0a7e6a" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <div class="wisdom-fact">30 minute yoga karne se blood pressure 5 se 10 points kam hota hai.</div>
+            <div class="wisdom-source">Harvard Medical School</div>
+          </div>
+        </div>
+      </div>
+      <div class="wisdom-actions">
+        <button class="wisdom-share-btn" onclick="alert('WhatsApp share simulated!')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.716-1.244A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.326 0-4.48-.763-6.222-2.054l-.434-.33-3.29.868.882-3.223-.363-.578A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+          WhatsApp pe bhejein
+        </button>
+        <button class="wisdom-more-btn" onclick="this.textContent='Coming soon!'">Aur batao</button>
+      </div>
+    </div>`;
+  await addCardIncoming(html, true);
+  addChips(
+    ['Wow, pata nahi tha!', 'Yeh toh meri family ko bhi batana chahiye', 'Aage chalein'],
+    handleWisdomChip
+  );
+}
+
+async function handleWisdomChip(label) {
+  if (label === 'Wow, pata nahi tha!') {
+    await addIncoming('Hai na! Yoga ke fayde science-backed hain.');
+  } else if (label === 'Yeh toh meri family ko bhi batana chahiye') {
+    await addIncoming('Share ho gaya! Aapki family ko bhi pata chale.');
+  }
+  startBlock4();
+}
+
+// ============================================================
+// BLOCK 4: Recipe Card (Flippable)
+// ============================================================
+async function startBlock4() {
+  await addIncoming('Subah yoga ke baad yeh peeyein, bahut faayda hoga.');
+
+  const html = `
+    <div class="recipe-flip-container" id="recipeContainer">
+      <div class="recipe-flip-inner" id="recipeFlipInner">
+        <!-- FRONT -->
+        <div class="recipe-front">
+          <div class="recipe-photo">
+            <span class="recipe-tag recipe-tag-left">Post-Yoga Drink</span>
+            <span class="recipe-tag recipe-tag-right">2 min mein ready</span>
+            <span class="recipe-photo-placeholder">🥛</span>
+          </div>
+          <div class="recipe-content">
+            <div class="recipe-title">Haldi Doodh</div>
+            <div class="recipe-benefit">Jodon ke dard mein rahat, neend acchi aati hai</div>
+            <div class="recipe-flip-hint" onclick="flipRecipe()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#667781" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Recipe dekhne ke liye tap karein
+            </div>
+          </div>
+        </div>
+        <!-- BACK -->
+        <div class="recipe-back" id="recipeBack">
+          <div class="recipe-back-header">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <div class="recipe-back-title">Haldi Doodh</div>
+          </div>
+          <div class="recipe-back-content">
+            <div class="recipe-section-title">Saamagri</div>
+            <div class="recipe-ingredient">
+              <div class="recipe-ingredient-icon">🌿</div>
+              <span>1 glass doodh</span>
+            </div>
+            <div class="recipe-ingredient">
+              <div class="recipe-ingredient-icon">🌿</div>
+              <span>Haldi (1/2 chammach)</span>
+            </div>
+            <div class="recipe-ingredient">
+              <div class="recipe-ingredient-icon">🌿</div>
+              <span>Kaali mirch (chutki bhar)</span>
+            </div>
+            <div class="recipe-ingredient">
+              <div class="recipe-ingredient-icon">🌿</div>
+              <span>Shahad (swadanusaar)</span>
+            </div>
+
+            <div class="recipe-steps">
+              <div class="recipe-section-title">Banane ka tarika</div>
+              <div class="recipe-step">
+                <div class="recipe-step-num">1</div>
+                <span>Doodh garam karein</span>
+              </div>
+              <div class="recipe-step">
+                <div class="recipe-step-num">2</div>
+                <span>Haldi aur kaali mirch milayein</span>
+              </div>
+              <div class="recipe-step">
+                <div class="recipe-step-num">3</div>
+                <span>5 minute dhimi aag pe rakhein</span>
+              </div>
+              <div class="recipe-step">
+                <div class="recipe-step-num">4</div>
+                <span>Thoda thanda hone pe shahad milayein</span>
+              </div>
+            </div>
+
+            <div class="recipe-yoga-tip">Subah yoga ke baad peeyein. Joints mein flexibility badhti hai.</div>
+          </div>
+          <div class="recipe-back-flip" onclick="flipRecipeBack()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#667781" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            Wapas jaayein
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  await addCardIncoming(html, true);
+
+  // Wait for recipe interaction before showing chips
+  // Chips appear immediately as user can choose to flip or not
+  addChips(
+    ['Maine try kiya!', 'Ingredients nahi hain', 'Family ko bhejein'],
+    handleRecipeChip
+  );
+}
+
+function flipRecipe() {
+  const inner = document.getElementById('recipeFlipInner');
+  const back = document.getElementById('recipeBack');
+  // Set back height to match
+  inner.classList.add('flipped');
+  // Make back position relative when flipped for proper height
+  setTimeout(() => {
+    back.style.position = 'relative';
+    scrollToBottom();
+  }, 300);
+  recipeFlipped = true;
+}
+
+function flipRecipeBack() {
+  const inner = document.getElementById('recipeFlipInner');
+  const back = document.getElementById('recipeBack');
+  back.style.position = 'absolute';
+  inner.classList.remove('flipped');
+  setTimeout(scrollToBottom, 300);
+}
+
+async function handleRecipeChip(label) {
+  if (label === 'Maine try kiya!') {
+    await addIncoming('Bahut accha! Regular peene se aur zyada fark dikhega.');
+  } else if (label === 'Ingredients nahi hain') {
+    await addIncoming('Koi baat nahi. Sirf garam paani mein haldi bhi kafi hai. Simple version se shuru karein.');
+  } else {
+    await addIncoming('Share ho gaya! Poori family healthy rahegi.');
+  }
+  startBlock5();
+}
+
+// ============================================================
+// BLOCK 5: Quiz
+// ============================================================
+async function startBlock5() {
+  await addIncoming('Chalo, ek chhota sa quiz! Dekhein kitna yaad hai.');
+
+  const html = `
+    <div class="card quiz-card" id="quizCard">
+      <div class="quiz-type">Fill in the Blank</div>
+      <div class="quiz-question">Yoga mein sabse pehle <span class="quiz-blank" id="quizBlank">_____</span> karte hain</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="handleQuizAnswer(this, 'Pranayam')">Pranayam</button>
+        <button class="quiz-option" onclick="handleQuizAnswer(this, 'Warm-up')">Warm-up</button>
+        <button class="quiz-option" onclick="handleQuizAnswer(this, 'Meditation')">Meditation</button>
+        <button class="quiz-option" onclick="handleQuizAnswer(this, 'Shavasana')">Shavasana</button>
+      </div>
+    </div>`;
+
+  await addCardIncoming(html, true);
+}
+
+async function handleQuizAnswer(el, answer) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const allOptions = document.querySelectorAll('.quiz-option');
+  const blank = document.getElementById('quizBlank');
+
+  if (answer === 'Warm-up') {
+    // Correct
+    el.classList.add('correct');
+    blank.textContent = 'Warm-up';
+    blank.style.borderBottom = '2px solid #25d366';
+    allOptions.forEach(o => { if (o !== el) o.classList.add('dimmed'); });
+    fireConfetti(20);
+    await addIncoming('Bilkul sahi! Warm-up se body taiyaar hoti hai.');
+    addChips(['Easy tha!', 'Aage chalein'], handleQuizPostChip);
+  } else {
+    // Wrong
+    el.classList.add('wrong');
+    setTimeout(() => {
+      allOptions.forEach(o => {
+        if (o.textContent === 'Warm-up') o.classList.add('correct');
+        else if (o !== el) o.classList.add('dimmed');
+      });
+      blank.textContent = 'Warm-up';
+      blank.style.borderBottom = '2px solid #25d366';
+    }, 600);
+    await new Promise(r => setTimeout(r, 800));
+    await addIncoming('Koi baat nahi! Sahi answer hai Warm-up. Warm-up se body injuries se bachti hai.');
+    addChips(['Accha, yaad rakhungi', 'Aage chalein'], handleQuizPostChip);
+  }
+}
+
+async function handleQuizPostChip() {
+  startBlock6();
+}
+
+// ============================================================
+// BLOCK 6: Events
+// ============================================================
+async function startBlock6() {
+  await addIncoming('Ek special event aa raha hai, aapke liye kaafi accha rahega.');
+
+  const html = `
+    <div class="card event-card">
+      <div class="event-card-title">Upcoming Events</div>
+      <div class="event-row">
+        <div class="event-status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <div class="event-time">6:00 AM</div>
+        <div class="event-name">Morning Yoga (Done)</div>
+      </div>
+      <div class="event-row">
+        <div class="event-status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#667781"><circle cx="12" cy="12" r="10" fill="none" stroke="#667781" stroke-width="2"/><polyline points="12 6 12 12 16 14" fill="none" stroke="#667781" stroke-width="2"/></svg>
+        </div>
+        <div class="event-time">5:30 PM</div>
+        <div class="event-name">Evening Stretch Session</div>
+      </div>
+      <div class="event-row">
+        <div class="event-status">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="event-time">Sun 8 AM</div>
+        <div class="event-name">Family Yoga (Special Event)</div>
+      </div>
+    </div>`;
+
+  await addCardIncoming(html, true);
+  addChips(
+    ['Evening join karungi', 'Sugar Detox kya hai?', 'Aage chalein'],
+    handleEventChip
+  );
+}
+
+async function handleEventChip(label) {
+  if (label === 'Evening join karungi') {
+    await addIncoming('Done! Shaam 5:30 pe reminder aa jayega.');
+  } else if (label === 'Sugar Detox kya hai?') {
+    await addIncoming('Abhi batati hoon. Bahut accha program hai.');
+  }
+  startBlock7();
+}
+
+// ============================================================
+// BLOCK 7: Community Program (Sugar Detox)
+// ============================================================
+async function startBlock7() {
+  await addIncoming('Aapke liye ek special program hai jo members ko bahut pasand aa raha hai.');
+
+  const html = `
+    <div class="program-card">
+      <div class="program-title">7-Day Sugar Detox Challenge</div>
+      <div class="program-subtitle">Saurabh sir ke saath</div>
+      <div class="program-desc">7 din mein sugar cravings kam karein. Daily tips + accountability group.</div>
+      <div class="program-members">2,340 members ne join kiya</div>
+      <div class="program-actions">
+        <button class="program-join" onclick="handleProgramJoin()">Join Now</button>
+        <button class="program-remind" onclick="handleProgramRemind()">Remind Me</button>
+      </div>
+    </div>`;
+
+  await addCardIncoming(html, true);
+  addChips(
+    ['Join karna hai!', 'Baad mein dekhungi', 'Iske baare mein aur batao'],
+    handleProgramChip
+  );
+}
+
+function handleProgramJoin() {
+  alert('Sugar Detox Challenge joined!');
+}
+
+function handleProgramRemind() {
+  alert('Reminder set!');
+}
+
+async function handleProgramChip(label) {
+  if (label === 'Join karna hai!') {
+    await addIncoming('Welcome to the Sugar Detox! Kal se daily tips aayenge.');
+    startClosing();
+  } else if (label === 'Baad mein dekhungi') {
+    await addIncoming('Bilkul! Jab mann kare tab join kar lena. Link saved hai.');
+    startClosing();
+  } else {
+    await addIncoming('Is challenge mein rozaana ek chhoti si cheez change karni hoti hai. Pehle din: chai mein cheeni half. Dheere dheere body adjust ho jaati hai.');
+    addChips(['Accha, try karti hoon', 'Baad mein dekhungi'], async (label2) => {
+      if (label2 === 'Accha, try karti hoon') {
+        await addIncoming('Bahut accha! Kal se shuru karte hain.');
+      } else {
+        await addIncoming('Bilkul! Link saved hai.');
+      }
+      startClosing();
+    });
+  }
+}
+
+// ============================================================
+// CLOSING
+// ============================================================
+async function startClosing() {
+  await addIncoming('Aaj ka din accha raha! Kal phir milenge, subah 5:50 pe reminder aayega.');
+  await addIncoming('Yaad rakhein, No-Zero Day. Har din thoda sa bhi karna kaafi hai.', true);
+  addChips(
+    ['Kal ki session?', 'Aur recipes', 'Kya ho raha hai?', 'Help chahiye'],
+    async (label) => {
+      if (label === 'Kal ki session?') {
+        await addIncoming('Kal subah 6:00 AM pe Saurabh sir ke saath Morning Yoga hai. Reminder set hai!');
+      } else if (label === 'Aur recipes') {
+        await addIncoming('Kal ek nayi recipe aayegi! Aapko zaroor pasand aayegi.');
+      } else if (label === 'Kya ho raha hai?') {
+        await addIncoming('Aapka yoga journey chal raha hai! Day 3 complete. Kal Day 4 hoga.');
+      } else {
+        await addIncoming('Main yahan hoon! Kya help chahiye? Session timing, recipes, ya kuch aur?');
+      }
+      await addIncoming('Good night ji. Kal 6:00 AM pe milte hain! 🙏', true);
+    }
+  );
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // Show default subtitle
+  document.querySelector('.hdr-subtitle-text').style.display = 'inline';
+  // Start Block 1
+  setTimeout(startBlock1, 600);
+});
+</script>
+</body>
+</html>

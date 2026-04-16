@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Habuild Onboarding</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --wa-bg:#efeae2;
+  --wa-header:#008069;
+  --wa-incoming:#ffffff;
+  --wa-outgoing:#d9fdd3;
+  --wa-text:#111b21;
+  --wa-text-secondary:#667781;
+  --wa-green:#25d366;
+  --wa-blue-tick:#53bdeb;
+  --hab-blue:#0a7aff;
+  --hab-teal:#00b8a9;
+  --radius:8px;
+}
+html,body{
+  height:100%;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:#1a1a2e;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Phone frame */
+.phone-frame{
+  width:390px;height:844px;max-height:100vh;
+  background:var(--wa-bg);
+  border-radius:40px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  position:relative;
+  box-shadow:0 0 0 8px #1a1a2e,0 0 0 10px #333,0 20px 60px rgba(0,0,0,.5);
+}
+
+/* Header */
+.header{
+  background:var(--wa-header);
+  padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  flex-shrink:0;
+}
+.header-avatar{
+  width:40px;height:40px;border-radius:50%;
+  overflow:hidden;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.3);
+}
+.header-avatar img{width:100%;height:100%;object-fit:cover}
+.header-info{flex:1}
+.header-title{
+  color:#fff;font-size:17px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+}
+.header-title svg{flex-shrink:0}
+.header-subtitle{color:rgba(255,255,255,.8);font-size:13px;margin-top:1px;min-height:16px}
+.typing-text{display:none}
+.typing-text.active{display:inline}
+.subtitle-default.hidden{display:none}
+
+/* Stepper */
+.stepper{
+  background:#fff;padding:12px 20px;
+  display:flex;align-items:center;justify-content:center;gap:0;
+  flex-shrink:0;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+  position:relative;z-index:2;
+}
+.step{display:flex;align-items:center;gap:0}
+.step-circle{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:600;
+  border:2px solid #ccc;color:#999;
+  transition:all .4s ease;
+  flex-shrink:0;
+}
+.step-circle.active{border-color:var(--wa-header);background:var(--wa-header);color:#fff}
+.step-circle.done{border-color:var(--wa-header);background:var(--wa-header);color:#fff}
+.step-label{font-size:12px;color:#999;margin-left:6px;white-space:nowrap;transition:color .3s}
+.step-label.active{color:var(--wa-header);font-weight:600}
+.step-label.done{color:var(--wa-header)}
+.step-line{width:40px;height:2px;background:#ddd;margin:0 8px;transition:background .4s}
+.step-line.done{background:var(--wa-header)}
+
+/* Chat area */
+.chat-area{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:8px 12px 8px;
+  display:flex;flex-direction:column;gap:2px;
+  scroll-behavior:smooth;
+  background:var(--wa-bg);
+  background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='p' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M20 0v40M0 20h40' stroke='%23d6d0c4' stroke-width='.3' fill='none'/%3E%3C/pattern%3E%3C/defs%3E%3Crect fill='url(%23p)' width='200' height='200'/%3E%3C/svg%3E");
+}
+
+/* Messages */
+.message-row{display:flex;flex-direction:column;max-width:85%;animation:msgIn .3s ease;margin-bottom:2px}
+.message-row.incoming{align-self:flex-start}
+.message-row.outgoing{align-self:flex-end}
+
+.bubble{
+  padding:8px 12px;
+  font-size:16px;line-height:1.45;
+  color:var(--wa-text);
+  position:relative;
+  word-wrap:break-word;
+}
+.bubble.incoming{
+  background:var(--wa-incoming);
+  border-radius:0 var(--radius) var(--radius) var(--radius);
+}
+.bubble.incoming.no-tail{
+  border-radius:var(--radius);
+  margin-top:-1px;
+}
+.bubble.outgoing{
+  background:var(--wa-outgoing);
+  border-radius:var(--radius) 0 var(--radius) var(--radius);
+}
+.bubble-time{
+  font-size:11px;color:var(--wa-text-secondary);
+  text-align:right;margin-top:2px;
+  display:flex;align-items:center;justify-content:flex-end;gap:4px;
+}
+
+/* Typing indicator */
+.typing-dots{
+  display:flex;gap:4px;padding:12px 16px;
+  background:var(--wa-incoming);
+  border-radius:0 var(--radius) var(--radius) var(--radius);
+  width:fit-content;
+}
+.typing-dots span{
+  width:8px;height:8px;border-radius:50%;
+  background:#90a4ae;
+  animation:typingBounce .6s infinite;
+}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+
+@keyframes typingBounce{
+  0%,60%,100%{transform:translateY(0);opacity:.4}
+  30%{transform:translateY(-6px);opacity:1}
+}
+@keyframes msgIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Chips */
+.chips-row{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:8px 4px;
+  animation:msgIn .3s ease;
+  align-self:flex-end;
+  justify-content:flex-end;
+  max-width:100%;
+}
+.chip{
+  background:#e7f7f3;
+  color:var(--wa-header);
+  border:1.5px solid var(--wa-header);
+  border-radius:20px;
+  padding:10px 18px;
+  font-size:16px;font-weight:500;
+  cursor:pointer;
+  min-height:48px;
+  display:flex;align-items:center;
+  transition:all .2s ease;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.chip:active{transform:scale(.95);background:var(--wa-header);color:#fff}
+
+/* Image message */
+.bubble-image{
+  padding:4px;
+  overflow:hidden;
+}
+.bubble-image img{
+  width:100%;
+  border-radius:6px;
+  display:block;
+}
+.bubble-image .bubble-time{
+  padding:0 8px 4px;
+}
+
+/* Cards */
+.card-wrapper{
+  max-width:85%;
+  align-self:flex-start;
+  animation:msgIn .3s ease;
+  margin-bottom:2px;
+}
+
+/* Batch card - 2-column grid */
+.batch-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.04)}
+.batch-card-header{
+  background:linear-gradient(135deg,#f8fafc,#f0f5f3);
+  padding:12px 16px;
+  border-bottom:1px solid #e8ece9;
+  display:flex;align-items:center;gap:8px;
+}
+.batch-card-header-icon{
+  width:32px;height:32px;background:var(--wa-header);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:16px;
+}
+.batch-card-header h4{font-size:14px;font-weight:700;color:var(--wa-text);line-height:1.2}
+.batch-card-header p{font-size:11.5px;color:var(--wa-text-secondary);line-height:1.2}
+.batch-card-body{padding:14px}
+.batch-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.batch-col{background:#f8faf9;border-radius:10px;padding:12px 10px;border:1px solid #e8ece9}
+.batch-col-header{
+  display:flex;align-items:center;gap:6px;
+  margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e8ece9;
+}
+.batch-col-icon{font-size:20px;line-height:1}
+.batch-col-title{font-size:12px;font-weight:700;color:var(--wa-text);text-transform:uppercase;letter-spacing:.5px}
+.batch-col .batch-times{display:flex;flex-direction:column;gap:6px}
+.batch-time-opt{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;border-radius:8px;
+  font-size:14px;font-weight:500;font-family:inherit;
+  cursor:pointer;transition:all .2s;
+  border:1.5px solid #d1d7db;background:#fff;
+  color:var(--wa-text);text-align:left;width:100%;
+  user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.batch-time-opt:active{transform:scale(.97)}
+.batch-time-opt .radio-circle{
+  width:18px;height:18px;border-radius:50%;
+  border:2px solid #bcc5cb;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.batch-time-opt .radio-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:transparent;transition:all .2s;
+}
+.batch-time-opt.selected{
+  border-color:var(--wa-header);background:#e7f7f3;
+  font-weight:600;box-shadow:0 0 0 1px rgba(0,128,105,.1);
+}
+.batch-time-opt.selected .radio-circle{border-color:var(--wa-header);background:var(--wa-header)}
+.batch-time-opt.selected .radio-dot{background:#fff}
+.batch-time-opt .batch-check{
+  margin-left:auto;opacity:0;transform:scale(.5);
+  transition:all .25s cubic-bezier(.34,1.56,.64,1);color:var(--wa-header);
+}
+.batch-time-opt.selected .batch-check{opacity:1;transform:scale(1)}
+
+/* Video card */
+.video-card{
+  background:#fff;border-radius:12px;overflow:hidden;
+}
+.video-thumb{
+  height:160px;
+  background:linear-gradient(135deg,#0a7aff 0%,#00b8a9 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  cursor:pointer;
+}
+.video-thumb img{
+  position:absolute;bottom:0;right:16px;
+  height:130px;opacity:.35;
+  pointer-events:none;
+}
+.play-btn{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.95);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 15px rgba(0,0,0,.2);
+  z-index:1;
+  transition:transform .2s;
+}
+.play-btn:active{transform:scale(.9)}
+.video-info{padding:12px 16px}
+.video-title{font-size:16px;font-weight:600;color:var(--wa-text)}
+.video-duration{font-size:14px;color:var(--wa-text-secondary);margin-top:2px}
+
+/* Video progress bar */
+.video-progress{display:none;padding:16px}
+.video-progress.active{display:block}
+.progress-bar-track{
+  height:6px;background:#e8e8e8;border-radius:3px;
+  overflow:hidden;margin-bottom:8px;
+}
+.progress-bar-fill{
+  height:100%;background:linear-gradient(90deg,var(--wa-header),var(--hab-teal));
+  border-radius:3px;width:0;
+  transition:width .3s linear;
+}
+.progress-time{font-size:14px;color:var(--wa-text-secondary);text-align:center}
+.video-complete{display:none;padding:20px;text-align:center}
+.video-complete.active{display:block}
+.video-complete .check-icon{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--wa-header);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 8px;
+}
+.video-complete p{font-size:16px;color:var(--wa-text);font-weight:500}
+
+/* Reminder card */
+.reminder-card{background:#fff;border-radius:12px;overflow:hidden;padding:16px}
+.reminder-card h4{font-size:16px;font-weight:600;color:var(--wa-text);margin-bottom:12px}
+.reminder-options{display:flex;flex-direction:column;gap:8px}
+.reminder-pill{
+  padding:12px 16px;
+  border:1.5px solid #e0e0e0;
+  border-radius:12px;
+  font-size:16px;color:var(--wa-text);
+  cursor:pointer;
+  min-height:48px;
+  display:flex;align-items:center;
+  transition:all .2s;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  background:#fff;
+}
+.reminder-pill:active{border-color:var(--wa-header);background:#e7f7f3}
+.reminder-pill.selected{border-color:var(--wa-header);background:#e7f7f3}
+
+/* Celebration card */
+.celebration-card{
+  background:linear-gradient(135deg,#0a7aff 0%,#00b8a9 100%);
+  border-radius:16px;overflow:hidden;
+  color:#fff;text-align:center;
+  padding:28px 20px;
+  position:relative;
+}
+.celebration-card .sb-photo{
+  width:80px;height:80px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.5);
+  margin:0 auto 16px;
+  display:block;
+  object-fit:cover;
+}
+.celebration-card h2{font-size:24px;font-weight:700;margin-bottom:6px}
+.celebration-card .cel-sub{font-size:16px;opacity:.9;margin-bottom:16px}
+.member-badge{
+  display:inline-block;
+  background:rgba(255,255,255,.2);
+  border-radius:20px;padding:6px 16px;
+  font-size:14px;font-weight:500;
+  margin-bottom:16px;
+}
+.detail-row{
+  background:rgba(255,255,255,.15);
+  border-radius:10px;padding:10px 16px;
+  margin-bottom:8px;font-size:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+
+/* Share card */
+.share-card{
+  background:#fff;border-radius:12px;overflow:hidden;
+  padding:20px;text-align:center;
+}
+.share-card h4{font-size:17px;font-weight:600;color:var(--wa-text);margin-bottom:4px}
+.share-card p{font-size:15px;color:var(--wa-text-secondary);margin-bottom:16px}
+.share-preview{
+  background:linear-gradient(135deg,#0a7aff,#00b8a9);
+  border-radius:10px;padding:20px;color:#fff;
+  margin-bottom:16px;
+}
+.share-preview h5{font-size:16px;font-weight:600;margin-bottom:4px}
+.share-preview span{font-size:14px;opacity:.85}
+.wa-share-btn{
+  width:100%;padding:14px;border:none;border-radius:10px;
+  background:#25d366;color:#fff;font-size:16px;font-weight:600;
+  cursor:pointer;min-height:48px;display:flex;align-items:center;
+  justify-content:center;gap:8px;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .2s;
+}
+.wa-share-btn:active{opacity:.8}
+
+/* Input bar */
+.input-bar{
+  background:#f0f0f0;padding:8px 12px;
+  display:flex;align-items:center;gap:8px;
+  flex-shrink:0;
+  border-top:1px solid #e0e0e0;
+}
+.input-bar input{
+  flex:1;
+  height:44px;
+  border:none;border-radius:22px;
+  background:#fff;
+  padding:0 16px;
+  font-size:16px;color:var(--wa-text);
+  outline:none;
+}
+.input-bar input::placeholder{color:#999}
+.send-btn{
+  width:44px;height:44px;min-width:44px;
+  border-radius:50%;
+  background:var(--wa-header);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .2s;
+}
+.send-btn:active{opacity:.7}
+.send-btn svg{fill:#fff}
+
+/* Confetti */
+.confetti-container{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:100;overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;
+  top:-20px;
+  animation:confettiFall 2.5s ease-out forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg) scale(1);opacity:1}
+  80%{opacity:1}
+  100%{transform:translateY(850px) rotate(720deg) scale(0.3);opacity:0}
+}
+
+/* Scrollbar */
+.chat-area::-webkit-scrollbar{width:4px}
+.chat-area::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:2px}
+
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-avatar">
+      <img src="sb-photo.jpg" alt="Saurabh Sir">
+    </div>
+    <div class="header-info">
+      <div class="header-title">
+        <svg width="20" height="20" viewBox="-2 -2 64 65" fill="white"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.49 1.55c.5-.17 1.3-.34 1.8-.39.8-.08 1.85-.03 2.64.13 3.3.67 5.95 3.27 6.69 6.56.28 1.22.28 2.57 0 3.82-.28 1.27-.91 2.55-1.75 3.57-1.52 1.85-3.65 2.95-6.08 3.14-1.12.09-2.5-.1-3.58-.5-.81-.3-1.77-.85-2.46-1.4-.37-.3-1.06-1-1.33-1.35-1.05-1.36-1.66-2.87-1.83-4.55-.06-.57-.03-1.64.07-2.2.3-1.81 1.07-3.33 2.33-4.63 1.01-1.04 2.13-1.74 3.5-2.2zm25.85 11.56c.22-.05.52-.1.67-.12.97-.11 2.01 0 2.94.31 2.27.76 4 2.71 4.48 5.06.34 1.71-.01 3.57-.94 4.99-.73 1.12-1.77 2.01-2.93 2.52-3.34 1.47-7.18.08-8.8-3.25-.79-1.6-.92-3.41-.36-5.11.73-2.24 2.63-3.95 4.95-4.47zM.09 21.28c.18-.51.65-.94 1.19-1.08.16-.04 2.32-.05 16.39-.04l16.22.01.29.08c.59.16 1.12.47 1.56.9.45.45.77 1 .94 1.65.07.25.08.39.08.81 0 .6-.07.95-.3 1.43l-1.42 2.22-1.27 1.9 9.64.02c8.89.02 9.66.02 9.87.08 1.19.3 2.11 1.14 2.49 2.3.23.69.25 1.34.06 2.02-.12.42-.27.7-.92 1.68l-.63.96h4.28c.1 0 .2.01.29.03h.03l.1.02v.004c.75.19 1.3.87 1.3 1.68 0 .96-.77 1.73-1.73 1.73h-6.17l-.15.001-6.64 9.97c-3.65 5.48-6.73 10.08-6.84 10.21-.69.83-1.68 1.27-2.76 1.22-.69-.04-1.25-.22-1.82-.6-.68-.45-1.12-1.06-1.38-1.9l-.1-.31-.01-8.66c-.01-8.55-.01-8.67.06-9.08.13-.76.44-1.51.89-2.14.26-.36.85-.95 1.21-1.21.56-.39 1.23-.69 1.99-.86l.32-.07 13.25-.02 1.17-1.77c.22-.33.43-.64.6-.9.3-.45.06-.9-.48-.9-1.64-.01-5.06-.03-9.44-.03h-10.52l-9.06 13.6C14.16 58.59 13.31 59.85 13.05 60.11c-.76.76-1.74 1.11-2.77.99-1.7-.2-2.93-1.44-3.1-3.1-.04-.47-.04-23.48 0-24.03.11-1.32.59-2.35 1.52-3.28.74-.74 1.46-1.14 2.53-1.41l.36-.09 18.02-.02 2.85-4.28c.37-.55-.03-1.29-.69-1.29H17.47c-15.82 0-16.19.01-16.45-.15l-.09-.05c-.42-.21-.81-.72-.9-1.18-.05-.26-.03-.71.06-.95z"/></svg>
+        Habuild
+      </div>
+      <div class="header-subtitle">
+        <span class="typing-text" id="typingText">typing...</span>
+        <span class="subtitle-default" id="subtitleDefault">Your yoga companion</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper" id="stepper">
+    <div class="step">
+      <div class="step-circle active" id="s1c">1</div>
+      <span class="step-label active" id="s1l">Welcome</span>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step">
+      <div class="step-circle" id="s2c">2</div>
+      <span class="step-label" id="s2l">Batch</span>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step">
+      <div class="step-circle" id="s3c">3</div>
+      <span class="step-label" id="s3l">Orientation</span>
+    </div>
+  </div>
+
+  <!-- Chat area -->
+  <div class="chat-area" id="chatArea"></div>
+
+  <!-- Confetti container -->
+  <div class="confetti-container hidden" id="confettiBox"></div>
+
+  <!-- Input bar -->
+  <div class="input-bar">
+    <input type="text" id="userInput" placeholder="Type a message...">
+    <button class="send-btn" onclick="handleSend()">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ========== STATE ==========
+  let selectedBatch = '';
+  let selectedBatchLabel = '';
+  let batchLocked = false;
+  const chat = document.getElementById('chatArea');
+
+  // ========== HELPERS ==========
+  function scroll(){
+    requestAnimationFrame(()=>{ chat.scrollTop = chat.scrollHeight; });
+  }
+
+  function timeStr(){
+    const d=new Date();
+    let h=d.getHours(),m=d.getMinutes();
+    const ap=h>=12?'PM':'AM';
+    h=h%12||12;
+    return h+':'+(m<10?'0':'')+m+' '+ap;
+  }
+
+  function tomorrowStr(){
+    const d=new Date();d.setDate(d.getDate()+1);
+    const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return d.getDate()+' '+mo[d.getMonth()]+', '+d.getFullYear();
+  }
+
+  const tickSVG='<svg width="16" height="11" viewBox="0 0 16 11"><path d="M11.07.66L5.4 7.03 3.05 4.38a.5.5 0 00-.76.64l2.72 3.1a.5.5 0 00.74.02l6.06-6.82a.5.5 0 00-.73-.66z" fill="#53bdeb"/><path d="M14.07.66L8.4 7.03 7.2 5.68a.5.5 0 00-.76.64l1.58 1.8a.5.5 0 00.74.02l6.06-6.82a.5.5 0 00-.73-.66z" fill="#53bdeb"/></svg>';
+  const checkSVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+
+  function showTypingHeader(){
+    document.getElementById('typingText').classList.add('active');
+    document.getElementById('subtitleDefault').classList.add('hidden');
+  }
+  function hideTypingHeader(){
+    document.getElementById('typingText').classList.remove('active');
+    document.getElementById('subtitleDefault').classList.remove('hidden');
+  }
+
+  function showTypingBubble(){
+    showTypingHeader();
+    const el=document.createElement('div');
+    el.className='message-row incoming';
+    el.id='_typing';
+    el.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+    chat.appendChild(el);
+    scroll();
+  }
+  function hideTypingBubble(){
+    hideTypingHeader();
+    const t=document.getElementById('_typing');
+    if(t)t.remove();
+  }
+
+  function addIncoming(text, noTail){
+    return new Promise(resolve=>{
+      showTypingBubble();
+      setTimeout(()=>{
+        hideTypingBubble();
+        const row=document.createElement('div');
+        row.className='message-row incoming';
+        row.innerHTML='<div class="bubble incoming'+(noTail?' no-tail':'')+'">'+text+'<div class="bubble-time">'+timeStr()+'</div></div>';
+        chat.appendChild(row);
+        scroll();
+        resolve();
+      },800);
+    });
+  }
+
+  function addOutgoing(text){
+    const row=document.createElement('div');
+    row.className='message-row outgoing';
+    row.innerHTML='<div class="bubble outgoing">'+text+'<div class="bubble-time">'+timeStr()+' <span>'+tickSVG+'</span></div></div>';
+    chat.appendChild(row);
+    scroll();
+  }
+
+  function addImageMessage(src){
+    return new Promise(resolve=>{
+      showTypingBubble();
+      setTimeout(()=>{
+        hideTypingBubble();
+        const row=document.createElement('div');
+        row.className='message-row incoming';
+        row.innerHTML='<div class="bubble incoming bubble-image"><img src="'+src+'" alt="Habuild"><div class="bubble-time">'+timeStr()+'</div></div>';
+        chat.appendChild(row);
+        scroll();
+        resolve();
+      },800);
+    });
+  }
+
+  function addChips(texts, cb){
+    const row=document.createElement('div');
+    row.className='chips-row';
+    texts.forEach(t=>{
+      const btn=document.createElement('button');
+      btn.className='chip';
+      btn.textContent=t;
+      btn.onclick=()=>{
+        row.remove();
+        addOutgoing(t);
+        cb(t);
+      };
+      row.appendChild(btn);
+    });
+    chat.appendChild(row);
+    scroll();
+  }
+
+  function addCardHTML(html){
+    const wrap=document.createElement('div');
+    wrap.className='card-wrapper';
+    wrap.innerHTML=html;
+    chat.appendChild(wrap);
+    scroll();
+    return wrap;
+  }
+
+  function removeChips(){
+    chat.querySelectorAll('.chips-row').forEach(r=>r.remove());
+  }
+
+  // ========== STEPPER ==========
+  function updateStep(step){
+    for(let i=1;i<=3;i++){
+      const c=document.getElementById('s'+i+'c');
+      const l=document.getElementById('s'+i+'l');
+      c.className='step-circle';
+      l.className='step-label';
+      if(i<step){
+        c.className='step-circle done';
+        c.innerHTML=checkSVG;
+        l.className='step-label done';
+      }else if(i===step){
+        c.className='step-circle active';
+        c.textContent=i;
+        l.className='step-label active';
+      }else{
+        c.textContent=i;
+      }
+    }
+    if(step>1)document.getElementById('line1').classList.add('done');
+    if(step>2)document.getElementById('line2').classList.add('done');
+  }
+
+  function markAllDone(){
+    for(let i=1;i<=3;i++){
+      const c=document.getElementById('s'+i+'c');
+      const l=document.getElementById('s'+i+'l');
+      c.className='step-circle done';
+      c.innerHTML=checkSVG;
+      l.className='step-label done';
+    }
+    document.getElementById('line1').classList.add('done');
+    document.getElementById('line2').classList.add('done');
+  }
+
+  // ========== CONFETTI ==========
+  function fireConfetti(){
+    const box=document.getElementById('confettiBox');
+    box.classList.remove('hidden');
+    const colors=['#0a7aff','#00b8a9','#ffd700','#ff6b6b','#25d366','#ff9f43','#a55eea'];
+    for(let i=0;i<70;i++){
+      const p=document.createElement('div');
+      p.className='confetti-piece';
+      const size=6+Math.random()*10;
+      p.style.cssText='left:'+Math.random()*100+'%;width:'+size+'px;height:'+size+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';border-radius:'+(Math.random()>.5?'50%':'2px')+';animation-delay:'+Math.random()*.8+'s;animation-duration:'+(2+Math.random()*1.5)+'s;';
+      box.appendChild(p);
+    }
+    setTimeout(()=>{box.innerHTML='';box.classList.add('hidden');},4500);
+  }
+
+  // ========== SEND ==========
+  window.handleSend=function(){
+    const inp=document.getElementById('userInput');
+    const t=inp.value.trim();
+    if(!t)return;
+    addOutgoing(t);
+    inp.value='';
+  };
+  document.getElementById('userInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter')window.handleSend();
+  });
+
+  // ========== FLOW: STEP 1 ==========
+  async function start(){
+    await addImageMessage('free-yoga-banner.jpeg');
+    await addIncoming('Namaste ji! Main hoon aapka Habuild companion.');
+    await addIncoming('Saurabh sir ke saath yoga ki journey shuru karein. Rozaana sirf 45 minute, ghar baithe.', true);
+    addChips(['Haan, shuru karein!','Pehle thoda batao'], onStep1);
+  }
+
+  async function onStep1(c){
+    if(c==='Haan, shuru karein!'){
+      await addIncoming('Bahut accha! Chaliye sabse pehle aapke liye sahi batch chunte hain.');
+      goStep2();
+    }else{
+      await addIncoming('Habuild mein aap rozaana live yoga session attend karenge, Saurabh sir ke saath. 14.2 lakh+ members already jud chuke hain.');
+      await addIncoming('Koi bhi level ho, beginners se lekar advanced tak. Sab ka swagat hai.', true);
+      addChips(['Accha, samajh aaya!','Koi doubt hai'], onInfoChoice);
+    }
+  }
+
+  async function onInfoChoice(c){
+    if(c==='Accha, samajh aaya!'){
+      await addIncoming('Bahut accha! Chaliye batch chunte hain.');
+      goStep2();
+    }else{
+      await addIncoming('Poochiye! Main yahan hoon. Kya jaanna chahenge?');
+      addChips(['Sessions kitne lambe hain?','Hindi mein hota hai?','Aage badhein'], onDoubt);
+    }
+  }
+
+  async function onDoubt(c){
+    if(c==='Sessions kitne lambe hain?'){
+      await addIncoming('Har session 30 minute ka hota hai. Subah ya shaam, aapki suvidha ke hisaab se.');
+      await addIncoming('Aur kuch jaanna hai?',true);
+      addChips(['Hindi mein hota hai?','Nahi, aage badhein'], onDoubt2);
+    }else if(c==='Hindi mein hota hai?'){
+      await addIncoming('Haan ji! Saurabh sir Hindi mein guide karte hain. Bilkul ghar jaisa feel hota hai.');
+      await addIncoming('Aur kuch jaanna hai?',true);
+      addChips(['Sessions kitne lambe hain?','Nahi, aage badhein'], onDoubt2);
+    }else{
+      await addIncoming('Chaliye batch chunte hain!');
+      goStep2();
+    }
+  }
+
+  async function onDoubt2(c){
+    if(c==='Nahi, aage badhein'){
+      await addIncoming('Chaliye batch chunte hain!');
+      goStep2();
+    }else if(c==='Sessions kitne lambe hain?'){
+      await addIncoming('Har session 30 minute ka hota hai. Subah ya shaam, aapki suvidha ke hisaab se.');
+      await addIncoming('Aur kuch?',true);
+      addChips(['Nahi, aage badhein'], async()=>{
+        await addIncoming('Chaliye batch chunte hain!');
+        goStep2();
+      });
+    }else if(c==='Hindi mein hota hai?'){
+      await addIncoming('Haan ji! Saurabh sir Hindi mein guide karte hain. Bilkul ghar jaisa feel hota hai.');
+      await addIncoming('Aur kuch?',true);
+      addChips(['Nahi, aage badhein'], async()=>{
+        await addIncoming('Chaliye batch chunte hain!');
+        goStep2();
+      });
+    }
+  }
+
+  // ========== FLOW: STEP 2 ==========
+  async function goStep2(){
+    updateStep(2);
+    await addIncoming('Aapke liye kaunsa time best rahega?');
+
+    const checkIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>';
+    addCardHTML(`
+      <div class="batch-card">
+        <div class="batch-card-header">
+          <div class="batch-card-header-icon">\u{1F550}</div>
+          <div>
+            <h4>Choose Your Batch</h4>
+            <p>Monday to Saturday, 45 min sessions</p>
+          </div>
+        </div>
+        <div class="batch-card-body">
+          <div class="batch-columns">
+            <div class="batch-col">
+              <div class="batch-col-header">
+                <span class="batch-col-icon">\u{2600}\u{FE0F}</span>
+                <span class="batch-col-title">Morning</span>
+              </div>
+              <div class="batch-times">
+                <button class="batch-time-opt" data-batch="morning" data-label="6:30 AM">
+                  <span class="radio-circle"><span class="radio-dot"></span></span>
+                  6:30 AM
+                  <span class="batch-check">${checkIcon}</span>
+                </button>
+                <button class="batch-time-opt" data-batch="morning" data-label="7:30 AM">
+                  <span class="radio-circle"><span class="radio-dot"></span></span>
+                  7:30 AM
+                  <span class="batch-check">${checkIcon}</span>
+                </button>
+                <button class="batch-time-opt" data-batch="morning" data-label="8:30 AM">
+                  <span class="radio-circle"><span class="radio-dot"></span></span>
+                  8:30 AM
+                  <span class="batch-check">${checkIcon}</span>
+                </button>
+              </div>
+            </div>
+            <div class="batch-col">
+              <div class="batch-col-header">
+                <span class="batch-col-icon">\u{1F319}</span>
+                <span class="batch-col-title">Evening</span>
+              </div>
+              <div class="batch-times">
+                <button class="batch-time-opt" data-batch="evening" data-label="5:00 PM">
+                  <span class="radio-circle"><span class="radio-dot"></span></span>
+                  5:00 PM
+                  <span class="batch-check">${checkIcon}</span>
+                </button>
+                <button class="batch-time-opt" data-batch="evening" data-label="6:00 PM">
+                  <span class="radio-circle"><span class="radio-dot"></span></span>
+                  6:00 PM
+                  <span class="batch-check">${checkIcon}</span>
+                </button>
+                <button class="batch-time-opt" data-batch="evening" data-label="7:00 PM">
+                  <span class="radio-circle"><span class="radio-dot"></span></span>
+                  7:00 PM
+                  <span class="batch-check">${checkIcon}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+
+    // Attach click handlers
+    document.querySelectorAll('.batch-time-opt').forEach(opt=>{
+      opt.addEventListener('click',function(){
+        if(batchLocked)return;
+        batchLocked=true;
+        const label=this.dataset.label;
+        const type=this.dataset.batch;
+        selectedBatch=type;
+        selectedBatchLabel=label;
+
+        document.querySelectorAll('.batch-time-opt').forEach(b=>b.classList.remove('selected'));
+        this.classList.add('selected');
+
+        setTimeout(()=>{
+          document.querySelectorAll('.batch-time-opt').forEach(b=>{
+            b.style.pointerEvents='none';
+            if(!b.classList.contains('selected'))b.style.opacity='0.4';
+          });
+        },300);
+
+        setTimeout(async()=>{
+          addOutgoing(label);
+          const resp={
+            '6:30 AM':'6:30 baje wala batch. Bilkul sahi choice! Subah ka yoga din bhar energy deta hai.',
+            '7:30 AM':'7:30 baje wala batch. Accha time hai! Subah ki taazgi ke saath yoga ka maza hi alag hai.',
+            '8:30 AM':'8:30 baje wala batch. Perfect choice! Aaraam se uthke yoga, din ki sahi shuruaat.',
+            '5:00 PM':'Shaam 5 baje ka batch. Bahut badhiya! Din bhar ke baad body ko relax karne ka best tarika.',
+            '6:00 PM':'Shaam 6 baje ka batch. Acchi choice! Office ke baad yoga se stress door.',
+            '7:00 PM':'Shaam 7 baje ka batch. Perfect! Dinner se pehle yoga, din ka best closure.'
+          };
+          await addIncoming(resp[label]||'Bilkul sahi choice!');
+          goStep3();
+        },500);
+      });
+    });
+  }
+
+  // ========== FLOW: STEP 3 ==========
+  async function goStep3(){
+    updateStep(3);
+    await addIncoming('Ek chhota sa orientation video hai, 3 minute ka. Isme Saurabh sir batayenge ki session mein kya hota hai.');
+
+    addCardHTML(`
+      <div class="video-card" id="vCard">
+        <div class="video-thumb" id="vThumb">
+          <img src="sb-nobg.png" alt="SB">
+          <div class="play-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#008069"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-progress" id="vProgress">
+          <div class="progress-bar-track"><div class="progress-bar-fill" id="vFill"></div></div>
+          <div class="progress-time" id="vTime">0:00 / 3:00</div>
+        </div>
+        <div class="video-complete" id="vDone">
+          <div class="check-icon">${checkSVG}</div>
+          <p>Orientation complete!</p>
+        </div>
+        <div class="video-info" id="vInfo">
+          <div class="video-title">Orientation: Aapka pehla session</div>
+          <div class="video-duration">3:00</div>
+        </div>
+      </div>
+    `);
+
+    // Thumb click
+    document.getElementById('vThumb').addEventListener('click',()=>playVid());
+
+    addChips(['Abhi dekhti hoon','Baad mein dekhungi'], onOrientChoice);
+  }
+
+  let vidPlaying=false;
+  let vidTimer=null;
+
+  function playVid(){
+    if(vidPlaying)return;
+    vidPlaying=true;
+    removeChips();
+
+    const thumb=document.getElementById('vThumb');
+    const prog=document.getElementById('vProgress');
+    const fill=document.getElementById('vFill');
+    const tEl=document.getElementById('vTime');
+    const done=document.getElementById('vDone');
+    const info=document.getElementById('vInfo');
+
+    thumb.style.display='none';
+    prog.classList.add('active');
+
+    let sec=0;
+    const total=8;
+    vidTimer=setInterval(()=>{
+      sec++;
+      const pct=(sec/total)*100;
+      fill.style.width=pct+'%';
+      const ds=Math.round((sec/total)*180);
+      const m=Math.floor(ds/60),s=ds%60;
+      tEl.textContent=m+':'+(s<10?'0':'')+s+' / 3:00';
+      if(sec>=total){
+        clearInterval(vidTimer);
+        prog.classList.remove('active');
+        prog.style.display='none';
+        info.style.display='none';
+        done.classList.add('active');
+        onVidDone();
+      }
+    },1000);
+  }
+
+  async function onVidDone(){
+    await addIncoming('Dekh liya? Ab aap bilkul ready hain!');
+    celebrate();
+  }
+
+  async function onOrientChoice(c){
+    if(c==='Abhi dekhti hoon'){
+      playVid();
+    }else{
+      await addIncoming('Koi baat nahi! Jab mann kare tab dekh lena. Orientation link aapke liye saved rahegi.');
+      await addIncoming('Ek reminder set kar dein taaki bhoolein nahi?',true);
+      addChips(['Haan, reminder set karo','Nahi, aage badhein'], onRemChoice);
+    }
+  }
+
+  async function onRemChoice(c){
+    if(c==='Haan, reminder set karo'){
+      showRemPicker();
+    }else{
+      celebrate();
+    }
+  }
+
+  function showRemPicker(){
+    let opts;
+    if(selectedBatch==='evening'){
+      opts=['Aaj dopahar 2 PM','Shaam 4 PM','Batch se 30 min pehle'];
+    }else{
+      opts=['Aaj shaam 7 PM','Aaj raat 9 PM','Kal subah batch se pehle'];
+    }
+
+    addCardHTML(`
+      <div class="reminder-card">
+        <h4>Reminder kab bhejein?</h4>
+        <div class="reminder-options">
+          ${opts.map(o=>'<div class="reminder-pill" data-time="'+o+'">'+o+'</div>').join('')}
+        </div>
+      </div>
+    `);
+
+    document.querySelectorAll('.reminder-pill').forEach(pill=>{
+      pill.addEventListener('click',function(){
+        const time=this.dataset.time;
+        document.querySelectorAll('.reminder-pill').forEach(p=>{
+          p.style.pointerEvents='none';
+          if(p!==this)p.style.opacity='0.4';
+        });
+        this.classList.add('selected');
+        onRemSelect(time);
+      });
+    });
+  }
+
+  async function onRemSelect(time){
+    addOutgoing(time);
+    await addIncoming('Done! Reminder set ho gaya. Aapko '+time.toLowerCase()+' pe yaad dilayenge.');
+    celebrate();
+  }
+
+  // ========== CELEBRATION ==========
+  async function celebrate(){
+    markAllDone();
+    fireConfetti();
+
+    setTimeout(()=>{
+      addCardHTML(`
+        <div class="celebration-card">
+          <img src="sb-nobg.png" alt="Saurabh Sir" class="sb-photo">
+          <h2>Welcome to Habuild!</h2>
+          <div class="cel-sub">Aapki yoga journey shuru ho gayi</div>
+          <div class="member-badge">Member #14,20,347</div>
+          <div class="detail-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            Batch: ${selectedBatchLabel||'Subah 6:00 AM'}
+          </div>
+          <div class="detail-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+            Pehla session: Kal, ${tomorrowStr()}
+          </div>
+        </div>
+      `);
+      scroll();
+
+      setTimeout(()=>{
+        addChips(['WhatsApp pe share karein','Dhanyavaad, shuru karein!'], onCelebChoice);
+      },500);
+    },600);
+  }
+
+  async function onCelebChoice(c){
+    if(c==='WhatsApp pe share karein'){
+      showShareCard();
+    }else{
+      await addIncoming('Kal milte hain session mein! 5:50 AM pe reminder aayega. Jai ho!');
+      finalChips();
+    }
+  }
+
+  function showShareCard(){
+    const wrap=addCardHTML(`
+      <div class="share-card">
+        <h4>Apni journey share karein</h4>
+        <p>Doston aur family ko bataein</p>
+        <div class="share-preview">
+          <h5>Main Habuild join kar rahi hoon!</h5>
+          <span>Rozaana 30 min yoga, Saurabh sir ke saath</span>
+        </div>
+        <button class="wa-share-btn" id="shareBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.77 0-3.41-.563-4.756-1.52l-.34-.227-2.487.739.654-2.386-.248-.373A7.956 7.956 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+          WhatsApp pe bhejein
+        </button>
+      </div>
+    `);
+
+    document.getElementById('shareBtn').addEventListener('click',async function(){
+      this.style.background='#999';
+      this.innerHTML='Shared!';
+      this.style.pointerEvents='none';
+      await addIncoming('Share ho gaya! Kal milte hain session mein.');
+      await addIncoming('Kal subah 5:50 AM pe aapko reminder aayega. Jai ho!',true);
+      finalChips();
+    });
+  }
+
+  function finalChips(){
+    addChips(['Next class kab hai?','Orientation dekhein','Batch change karein','Help chahiye'], onFinal);
+  }
+
+  async function onFinal(c){
+    if(c==='Next class kab hai?'){
+      await addIncoming('Aapka pehla session kal '+(selectedBatchLabel||'subah')+' hai. Saurabh sir ke saath, live! 10 min pehle reminder aa jayega.');
+    }else if(c==='Orientation dekhein'){
+      await addIncoming('Orientation video yahan hai. Jab chaahein dekh sakte hain.');
+    }else if(c==='Batch change karein'){
+      await addIncoming('Batch change karna hai? Settings mein jaake badal sakte hain, ya mujhe bata dein, main kar dungi.');
+    }else if(c==='Help chahiye'){
+      await addIncoming('Main yahan hoon! Kya help chahiye? Session, batch, ya kuch aur?');
+    }
+    finalChips();
+  }
+
+  // ========== INIT ==========
+  start();
+
+})();
+</script>
+</body>
+</html>
